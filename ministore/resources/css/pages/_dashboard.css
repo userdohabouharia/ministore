@@ -1,0 +1,111 @@
+/* Styles spécifiques à la page de tableau de bord */
+.dashboard-header {
+    @apply pb-5 border-b border-gray-200 mb-8;
+}
+
+.dashboard-title {
+    @apply text-2xl font-bold text-gray-900;
+}
+
+/* Grille de statistiques */
+.stats-grid {
+    @apply grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4;
+}
+
+/* Carte de statistique */
+.stat-card {
+    @apply bg-white overflow-hidden shadow rounded-lg;
+}
+
+.stat-card-content {
+    @apply px-4 py-5 sm:p-6;
+}
+
+.stat-card-icon {
+    @apply rounded-md p-3 inline-flex items-center justify-center;
+}
+
+.stat-card-title {
+    @apply text-sm font-medium text-gray-500 truncate;
+}
+
+.stat-card-value {
+    @apply mt-1 text-2xl font-semibold text-gray-900;
+}
+
+/* Graphiques */
+.chart-container {
+    @apply bg-white p-6 rounded-lg shadow-sm border border-gray-200;
+}
+
+.chart-header {
+    @apply flex items-center justify-between mb-4;
+}
+
+.chart-title {
+    @apply text-lg font-medium text-gray-900;
+}
+
+/* Tableau récent */
+.recent-activity {
+    @apply bg-white shadow overflow-hidden sm:rounded-lg;
+}
+
+.recent-activity-header {
+    @apply px-6 py-5 border-b border-gray-200 sm:px-6;
+}
+
+.recent-activity-title {
+    @apply text-lg leading-6 font-medium text-gray-900;
+}
+
+/* Widgets */
+.widget {
+    @apply bg-white p-6 rounded-lg shadow-sm border border-gray-200;
+}
+
+.widget-header {
+    @apply flex items-center justify-between mb-4;
+}
+
+.widget-title {
+    @apply text-base font-medium text-gray-900;
+}
+
+/* Liste des tâches */
+.task-list {
+    @apply divide-y divide-gray-200;
+}
+
+.task-item {
+    @apply py-3 flex items-center justify-between;
+}
+
+.task-info {
+    @apply flex items-center;
+}
+
+.task-checkbox {
+    @apply h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded;
+}
+
+.task-label {
+    @apply ml-3 text-sm font-medium text-gray-900;
+}
+
+/* Alertes */
+.alert {
+    @apply p-4 rounded-md mb-6;
+}
+
+.alert-success {
+    @apply bg-green-50 text-green-800 border-l-4 border-green-400;
+}
+
+.alert-warning {
+    @apply bg-yellow-50 text-yellow-800 border-l-4 border-yellow-400;
+}
+
+.alert-error {
+    @apply bg-red-50 text-red-800 border-l-4 border-red-400;
+}

@@ -1,0 +1,421 @@
+/* Custom Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes bounce-horizontal {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Global Styles */
+:root {
+    --primary: #4F46E5;
+    --primary-dark: #4338CA;
+    --secondary: #10B981;
+    --accent: #F59E0B;
+    --danger: #EF4444;
+    --dark: #1F2937;
+    --light: #F9FAFB;
+    --gray: #6B7280;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Buttons */
+.btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-300 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-primary {
+    @apply bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg hover:shadow-xl hover:from-indigo-600 hover:to-purple-700 focus:ring-indigo-500;
+    background-size: 200% auto;
+    animation: gradient-shift 3s ease infinite;
+}
+
+.btn-secondary {
+    @apply bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg hover:shadow-xl hover:from-emerald-600 hover:to-teal-700 focus:ring-emerald-500;
+}
+
+.btn-outline {
+    @apply border-2 border-indigo-500 text-indigo-600 hover:bg-indigo-50 hover:border-indigo-600 hover:text-indigo-700 focus:ring-indigo-500;
+}
+
+/* Cards */
+.card {
+    @apply bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1;
+}
+
+.card-header {
+    @apply px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white;
+}
+
+/* Navigation */
+.nav-link {
+    @apply px-3 py-2 text-sm font-medium text-gray-600 hover:text-indigo-600 transition-all duration-300 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-indigo-600 after:transition-all after:duration-300 hover:after:w-full;
+}
+
+.nav-link.active {
+    @apply text-indigo-600 font-semibold;
+}
+
+/* Form Elements */
+.form-input {
+    @apply mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 transition duration-200;
+}
+
+/* Tables */
+.table {
+    @apply min-w-full divide-y divide-gray-200;
+}
+
+.table th {
+    @apply px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider;
+}
+
+.table td {
+    @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900;
+}
+
+.table tr {
+    @apply hover:bg-gray-50 transition-colors duration-200;
+}
+
+/* Badges */
+.badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-primary {
+    @apply bg-indigo-100 text-indigo-800;
+}
+
+.badge-success {
+    @apply bg-green-100 text-green-800;
+}
+
+.badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-danger {
+    @apply bg-red-100 text-red-800;
+}
+
+/* Animations */
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-bounce-horizontal {
+    animation: bounce-horizontal 2s infinite;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 rounded-full hover:bg-gray-500 transition-colors;
+}
+
+/* Custom Checkbox */
+.custom-checkbox {
+    @apply h-5 w-5 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded transition duration-200;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    @apply animate-spin h-5 w-5 text-indigo-600;
+}
+
+/* Custom Tooltip */
+[data-tooltip] {
+    @apply relative inline-block;
+}
+
+[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    @apply absolute z-10 px-2 py-1 text-xs text-white bg-gray-900 rounded whitespace-nowrap opacity-0 invisible transition-all duration-200 transform -translate-x-1/2 left-1/2 -top-8 group-hover:opacity-100 group-hover:visible group-hover:-top-10;
+}
+
+/* Custom Switch */
+.switch {
+    @apply relative inline-flex items-center h-6 rounded-full w-11 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500;
+}
+
+.switch-on {
+    @apply bg-indigo-600;
+}
+
+.switch-off {
+    @apply bg-gray-200;
+}
+
+.switch-dot {
+    @apply inline-block w-4 h-4 transform bg-white rounded-full transition-transform duration-200 ease-in-out;
+}
+
+.switch-on .switch-dot {
+    @apply translate-x-6;
+}
+
+.switch-off .switch-dot {
+    @apply translate-x-1;
+}
+
+/* Custom Radio Buttons */
+.radio-button {
+    @apply h-5 w-5 text-indigo-600 focus:ring-indigo-500 border-gray-300 transition duration-200;
+}
+
+/* Custom File Input */
+.file-input {
+    @apply block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 transition duration-200;
+}
+
+/* Custom Select */
+.select-custom {
+    @apply block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md transition duration-200;
+}
+
+/* Custom Modal */
+.modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 transition-opacity duration-300;
+}
+
+.modal-content {
+    @apply bg-white rounded-lg shadow-xl max-w-lg w-full mx-4 transform transition-all duration-300 ease-out;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Custom Tabs */
+.tabs {
+    @apply border-b border-gray-200;
+}
+
+.tab {
+    @apply px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent hover:border-gray-300 transition duration-200;
+}
+
+.tab.active {
+    @apply border-indigo-500 text-indigo-600;
+}
+
+/* Custom Alert */
+.alert {
+    @apply p-4 mb-4 rounded-lg border-l-4 transition-all duration-300;
+}
+
+.alert-success {
+    @apply bg-green-50 border-green-500 text-green-700;
+}
+
+.alert-error {
+    @apply bg-red-50 border-red-500 text-red-700;
+}
+
+.alert-warning {
+    @apply bg-yellow-50 border-yellow-500 text-yellow-700;
+}
+
+.alert-info {
+    @apply bg-blue-50 border-blue-500 text-blue-700;
+}
+
+/* Custom Pagination */
+.pagination {
+    @apply flex items-center space-x-1;
+}
+
+.page-link {
+    @apply px-3 py-1 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100 transition duration-200;
+}
+
+.page-link.active {
+    @apply bg-indigo-600 text-white hover:bg-indigo-700;
+}
+
+/* Custom Tooltip */
+.tooltip {
+    @apply invisible absolute;
+}
+
+.has-tooltip:hover .tooltip {
+    @apply visible z-50;
+}
+
+/* Custom Animation Classes */
+.hover-scale {
+    @apply transition-transform duration-300 hover:scale-105;
+}
+
+.hover-rotate {
+    @apply transition-transform duration-300 hover:rotate-3;
+}
+
+.hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1;
+}
+
+/* Custom Shadows */
+.shadow-soft {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
+.hover-shadow-soft {
+    @apply transition-shadow duration-300 hover:shadow-soft;
+}
+
+/* Custom Gradients */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient-secondary {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.bg-gradient-accent {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+/* Custom Transitions */
+.transition-all {
+    transition: all 0.3s ease-in-out;
+}
+
+.transition-colors {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.transition-transform {
+    transition: transform 0.3s ease;
+}
+
+/* Custom Utilities */
+.overflow-overlay {
+    overflow: overlay;
+}
+
+/* Custom Animations */
+@keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+.animate-shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+}
+
+/* Custom Scroll Snap */
+.scroll-snap-x {
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+
+.scroll-snap-start {
+    scroll-snap-align: start;
+}
+
+/* Custom Aspect Ratio */
+.aspect-16-9 {
+    aspect-ratio: 16 / 9;
+}
+
+.aspect-square {
+    aspect-ratio: 1 / 1;
+}
+
+/* Custom Blur Effects */
+.backdrop-blur {
+    backdrop-filter: blur(8px);
+}
+
+/* Custom Text Effects */
+.text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-600;
+}
+
+/* Custom Grid */
+.grid-auto-fill {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+/* Custom Container */
+.container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Custom Section */
+.section {
+    @apply py-12 md:py-16 lg:py-20;
+}
+
+/* Custom Spacing */
+.space-y-responsive > * + * {
+    @apply mt-4 sm:mt-6 md:mt-8;
+}
+
+/* Custom Responsive Text */
+.text-responsive {
+    @apply text-base sm:text-lg md:text-xl;
+}
+
+/* Custom Hover Effects */
+.hover-underline {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-current after:transition-all after:duration-300 hover:after:w-full;
+}
+
+/* Custom Focus Styles */
+.focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500;
+}
+
+/* Custom Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .dark\:bg-dark {
+        @apply bg-gray-900;
+    }
+    
+    .dark\:text-light {
+        @apply text-gray-100;
+    }
+    
+    .dark\:border-gray-700 {
+        @apply border-gray-700;
+    }
+}

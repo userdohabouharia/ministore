@@ -1,0 +1,40 @@
+/* Style de base pour les cartes */
+.card {
+    @apply bg-white rounded-lg shadow-sm overflow-hidden transition-shadow duration-300 hover:shadow-md;
+}
+
+/* En-tête de carte */
+.card-header {
+    @apply px-6 py-4 border-b border-gray-100;
+}
+
+.card-title {
+    @apply text-lg font-semibold text-gray-800;
+}
+
+/* Corps de la carte */
+.card-body {
+    @apply p-6;
+}
+
+/* Pied de carte */
+.card-footer {
+    @apply px-6 py-4 bg-gray-50 border-t border-gray-100;
+}
+
+/* Variantes de cartes */
+.card-primary {
+    @apply border-l-4 border-blue-500;
+}
+
+.card-success {
+    @apply border-l-4 border-green-500;
+}
+
+.card-warning {
+    @apply border-l-4 border-yellow-500;
+}
+
+.card-danger {
+    @apply border-l-4 border-red-500;
+}

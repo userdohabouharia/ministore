@@ -1,0 +1,74 @@
+/* Style de base du pied de page */
+.footer {
+    @apply bg-white border-t border-gray-200 mt-auto;
+}
+
+/* Conteneur du pied de page */
+.footer-container {
+    @apply max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8;
+}
+
+/* Contenu du pied de page */
+.footer-content {
+    @apply flex flex-col md:flex-row justify-between items-center;
+}
+
+/* Copyright */
+.footer-copyright {
+    @apply text-sm text-gray-500;
+}
+
+/* Liens du pied de page */
+.footer-links {
+    @apply flex space-x-6 mt-4 md:mt-0;
+}
+
+/* Lien du pied de page */
+.footer-link {
+    @apply text-gray-400 hover:text-gray-500;
+}
+
+/* Version sombre du pied de page */
+.footer-dark {
+    @apply bg-gray-800 text-white;
+}
+
+.footer-dark .footer-copyright {
+    @apply text-gray-400;
+}
+
+.footer-dark .footer-link {
+    @apply text-gray-400 hover:text-white;
+}
+
+/* Pied de page avec espacement réduit */
+.footer-compact {
+    @apply py-4;
+}
+
+/* Pied de page avec séparateur */
+.footer-bordered {
+    @apply border-t border-gray-200;
+}
+
+/* Pied de page avec arrière-plan coloré */
+.footer-primary {
+    @apply bg-blue-600 text-white;
+}
+
+.footer-primary .footer-link {
+    @apply text-blue-100 hover:text-white;
+}
+
+/* Pied de page centré */
+.footer-centered {
+    @apply text-center;
+}
+
+.footer-centered .footer-content {
+    @apply flex-col space-y-4;
+}
+
+.footer-centered .footer-links {
+    @apply justify-center;
+}
